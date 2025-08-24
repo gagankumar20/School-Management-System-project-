@@ -1,0 +1,436 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{School Management System Report}
+\lhead{}
+\rfoot{Page \thepage}
+
+% Set smaller page margins
+\geometry{margin=1in}
+
+\title{School Management System Project Report}
+\author{GAGAN KUMAR (22scse1010369)}
+\date{\today}
+
+\lstset{
+	language=Java,
+	basicstyle=\ttfamily,
+	keywordstyle=\color{blue},
+	commentstyle=\color{green},
+	stringstyle=\color{purple},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	stepnumber=1,
+	numbersep=5pt,
+	frame=single,
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=4,
+	showspaces=false,
+	showstringspaces=false
+}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section*{Abstract}
+	
+	The School Management System project is a Java-based application designed to streamline the management of student and teacher information within an educational institution. The system allows users to add and delete students and teachers, print comprehensive lists of all registered individuals, and obtain the total count of students and teachers in the system. The user interacts with the system through a text-based menu, making it accessible and straightforward. The code is organized into classes representing students and teachers, enhancing the system's modularity and maintainability. This project serves as a foundational tool for school administrators to efficiently manage essential data, and it provides a framework for potential future expansions and improvements in functionality and user interface design.
+	
+	
+	\section{Introduction}
+	
+	The School Management System is a Java-based program designed to facilitate the management of student and teacher information within a school environment. This report provides an overview of the system's functionality, code structure, and user interface.
+	
+	\section{Code Overview}
+	
+	The code is structured around a \texttt{SchoolManagementSystem} class that encapsulates methods for handling students and teachers. Two inner classes, \texttt{Student} and \texttt{Teacher}, are used to model individual student and teacher entities, respectively.
+	
+	\section{Functionality}
+	
+	\begin{itemize}
+		\item \textbf{Adding Students:} Users can input details such as admission number, phone number, address, class name, age, and date of birth to add students to the system.
+		
+		\item \textbf{Deleting Students:} Removal of students from the system is facilitated by specifying their admission number.
+		
+		\item \textbf{Adding Teachers:} Teachers can be added to the system with details including name, phone number, address, and subject.
+		
+		\item \textbf{Deleting Teachers:} Deletion of teachers from the system is carried out by providing their name.
+		
+		\item \textbf{Printing Information:} The system allows the printing of information for all students and teachers separately.
+		
+		\item \textbf{Total Count:} Users have the option to view the total number of students and teachers present in the system.
+	\end{itemize}
+	
+	\section{User Interface}
+	
+	The user interacts with the system through a text-based menu interface. Numeric values corresponding to different operations are entered by the user to select the desired functionality.
+	
+	
+	\section{Technologies Used}
+	
+	The School Management System project utilizes the following technologies:
+	
+	\begin{itemize}
+		\item \textbf{Java:} The core programming language used for implementing the entire project. Java provides platform independence, allowing the system to run on various operating systems.
+		
+		\item \textbf{List Interface:} Utilized from the Java Collections Framework for managing collections of students and teachers efficiently.
+		
+		\item \textbf{Scanner Class:} Employed for user input handling, enabling the interactive menu-based interface.
+		
+		\item \textbf{Integrated Development Environment (IDE):} The project development was facilitated using a Java IDE, such as IntelliJ IDEA or Eclipse, providing features like code assistance, debugging, and project management.
+	\end{itemize}
+	
+	These technologies collectively contribute to the development and functionality of the School Management System, offering a robust and platform-independent solution for managing school-related data.
+	
+	
+	\section{Conclusion}
+	
+	The School Management System provides essential features for managing student and teacher data in a school setting. While the system serves its basic purpose, there is potential for further enhancement, including the addition of new features and improvements to the user interface for a more intuitive experience.
+	
+	\section{Appendix - Java Code}
+	
+
+	
+	\begin{lstlisting}[caption=School Management System Code]
+	package Desktop;
+	
+	import java.util.ArrayList;
+	import java.util.List;
+	import java.util.Scanner;
+	
+	class SchoolManagementSystem {
+		private List<Student> students;
+		private List<Teacher> teachers;
+		
+		public SchoolManagementSystem() {
+			students = new ArrayList<>();
+			teachers = new ArrayList<>();
+		}
+		
+		public void addStudent(String admissionNumber, String phoneNumber, String address, String className, int age, String dob) {
+			Student student = new Student(admissionNumber, phoneNumber, address, className, age, dob);
+			students.add(student);
+		}
+		
+		public void deleteStudent(String admissionNumber) {
+			for (Student student : students) {
+				if (student.getAdmissionNumber().equals(admissionNumber)) {
+					students.remove(student);
+					break;
+				}
+			}
+		}
+		
+		public void addTeacher(String name, String phoneNumber, String address, String subject) {
+			Teacher teacher = new Teacher(name, phoneNumber, address, subject);
+			teachers.add(teacher);
+		}
+		
+		public void deleteTeacher(String name) {
+			for (Teacher teacher : teachers) {
+				if (teacher.getName().equals(name)) {
+					teachers.remove(teacher);
+					break;
+				}
+			}
+		}
+		
+		public void printAllStudents() {
+			System.out.println("Registered Students:");
+			for (Student student : students) {
+				System.out.println("Admission Number: " + student.getAdmissionNumber());
+				System.out.println("Phone Number: " + student.getPhoneNumber());
+				System.out.println("Address: " + student.getAddress());
+				System.out.println("Class Name: " + student.getClassName());
+				System.out.println("Age: " + student.getAge());
+				System.out.println("Date of Birth: " + student.getDob());
+				System.out.println();
+			}
+		}
+		
+		public void printAllTeachers() {
+			System.out.println("Registered Teachers:");
+			for (Teacher teacher : teachers) {
+				System.out.println("Name: " + teacher.getName());
+				System.out.println("Phone Number: " + teacher.getPhoneNumber());
+				System.out.println("Address: " + teacher.getAddress());
+				System.out.println("Subject: " + teacher.getSubject());
+				System.out.println();
+			}
+		}
+		
+		public int getTotalStudents() {
+			return students.size();
+		}
+		
+		public int getTotalTeachers() {
+			return teachers.size();
+		}
+		
+		// Other methods for managing the school system...
+		
+		public static void clearConsole() {
+			try {
+				if (System.getProperty("os.name").contains("Windows")) {
+					new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+				} else {
+					System.out.print("\033[H\033[2J");
+					System.out.flush();
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+		
+		// Student class
+		private class Student {
+			private String admissionNumber;
+			private String phoneNumber;
+			private String address;
+			private String className;
+			private int age;
+			private String dob;
+			
+			public Student(String admissionNumber, String phoneNumber, String address, String className, int age, String dob) {
+				this.admissionNumber = admissionNumber;
+				this.phoneNumber = phoneNumber;
+				this.address = address;
+				this.className = className;
+				this.age = age;
+				this.dob = dob;
+			}
+			
+			public String getAdmissionNumber() {
+				return admissionNumber;
+			}
+			
+			public String getPhoneNumber() {
+				return phoneNumber;
+			}
+			
+			public String getAddress() {
+				return address;
+			}
+			
+			public String getClassName() {
+				return className;
+			}
+			
+			public int getAge() {
+				return age;
+			}
+			
+			public String getDob() {
+				return dob;
+			}
+			
+			// Other getter and setter methods for Student class...
+		}
+		
+		// Teacher class
+		private class Teacher {
+			private String name;
+			private String phoneNumber;
+			private String address;
+			private String subject;
+			
+			public Teacher(String name, String phoneNumber, String address, String subject) {
+				this.name = name;
+				this.phoneNumber = phoneNumber;
+				this.address = address;
+				this.subject = subject;
+			}
+			
+			public String getName() {
+				return name;
+			}
+			
+			public String getPhoneNumber() {
+				return phoneNumber;
+			}
+			
+			public String getAddress() {
+				return address;
+			}
+			
+			public String getSubject() {
+				return subject;
+			}
+			
+			// Other getter and setter methods for Teacher class...
+		}
+		
+		public static void main(String[] args) {
+			// Create an instance of SchoolManagementSystem
+			SchoolManagementSystem school = new SchoolManagementSystem();
+			
+			// Add students
+			school.addStudent("A001", "1234567890", "123 Main St", "Class 1", 10, "2000-01-01");
+			school.addStudent("A002", "0987654321", "456 Elm St", "Class 2", 11, "2001-02-02");
+			
+			// Add teachers
+			school.addTeacher("John Doe", "9876543210", "789 Oak St", "Math");
+			school.addTeacher("Jane Smith", "0123456789", "321 Pine St", "Science");
+			
+			// Perform operations on the school system based on user input
+			Scanner scanner = new Scanner(System.in);
+			int choice = 0;
+			
+			while (choice != 9) {
+				System.out.println("School Management System");
+				System.out.println("1. Add Student");
+				System.out.println("2. Delete Student");
+				System.out.println("3. Add Teacher");
+				System.out.println("4. Delete Teacher");
+				System.out.println("5. Print All Students");
+				System.out.println("6. Print All Teachers");
+				System.out.println("7. Total number of students");
+				System.out.println("8. Total number of teachers");
+				System.out.println("9. Exit");
+				System.out.print("Enter your choice: ");
+				choice = scanner.nextInt();
+				scanner.nextLine(); // Consume the newline character
+				
+				switch (choice) {
+					case 1:
+					
+					clearConsole();
+					System.out.print("Enter admission number: ");
+					String admissionNumber = scanner.nextLine();
+					System.out.print("Enter phone number: ");
+					String phoneNumber = scanner.nextLine();
+					System.out.print("Enter address: ");
+					String address = scanner.nextLine();
+					System.out.print("Enter class name: ");
+					String className = scanner.nextLine();
+					System.out.print("Enter age: ");
+					int age = scanner.nextInt();
+					scanner.nextLine(); // Consume the newline character
+					System.out.print("Enter date of birth (YYYY-MM-DD): ");
+					String dob = scanner.nextLine();
+					school.addStudent(admissionNumber, phoneNumber, address, className, age, dob);
+					System.out.println("Student added successfully!");
+					break;
+					case 2:
+					clearConsole();
+					System.out.print("Enter admission number of the student to delete: ");
+					String admissionNumberToDelete = scanner.nextLine();
+					school.deleteStudent(admissionNumberToDelete);
+					System.out.println("Student deleted successfully!");
+					break;
+					case 3:
+					clearConsole();
+					System.out.print("Enter teacher name: ");
+					String teacherName = scanner.nextLine();
+					System.out.print("Enter teacher phone number: ");
+					String teacherPhoneNumber = scanner.nextLine();
+					System.out.print("Enter teacher address: ");
+					String teacherAddress = scanner.nextLine();
+					System.out.print("Enter teacher subject: ");
+					String teacherSubject = scanner.nextLine();
+					school.addTeacher(teacherName, teacherPhoneNumber, teacherAddress, teacherSubject);
+					System.out.println("Teacher added successfully!");
+					break;
+					case 4:
+					clearConsole();
+					System.out.print("Enter teacher name to delete: ");
+					String teacherNameToDelete = scanner.nextLine();
+					school.deleteTeacher(teacherNameToDelete);
+					System.out.println("Teacher deleted successfully!");
+					break;
+					case 5:
+					clearConsole();
+					school.printAllStudents();
+					break;
+					case 6:
+					clearConsole();
+					school.printAllTeachers();
+					break;
+					case 7:
+					clearConsole();
+					System.out.println("Total number of students: " + school.getTotalStudents());
+					break;
+					case 8:
+					clearConsole();
+					System.out.println("Total number of teachers: " + school.getTotalTeachers());
+					break;
+					case 9:
+					clearConsole();
+					System.out.println("Exiting...");
+					break;
+					default:
+					System.out.println("Invalid choice. Please try again.");
+					break;
+				}
+				System.out.println();
+			}
+			
+			System.out.println("Total number of students: " + school.getTotalStudents());
+			System.out.println("Total number of teachers: " + school.getTotalTeachers());
+		}
+	}
+	
+	\end{lstlisting}
+	
+	
+	
+	\section{OUTPUTS SCREENSHOTS}
+	\section{System Overview}
+	
+
+	
+
+
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{ss1.png}
+	\caption{MAIN MENU}
+	\label{fig:MAIN MENU}
+\end{figure}
+
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{ss2.png}
+	\caption{ADD STUDENT SECTION}
+	\label{fig:ADD STUDENT SECTION}
+\end{figure}
+
+
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{ss3.png}
+	\caption{DELETE STUDENT SECTION}
+	\label{fig:DELETE STUDENT SECTION}
+\end{figure}
+
+
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{ss4.png}
+	\caption{REGISTERED STUDENTS}
+	\label{fig:TOTAL REGISTERED STUDENTS}
+\end{figure}
+
+
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{ss5.png}
+	\caption{TOTAL NUMBER OF STUDENTS}
+	\label{fig:TOTAL NUMBER OF STUDENTS}
+\end{figure}
+	
+	% Rest of your document...
+	
+	
+	
+
+	
+\end{document}
